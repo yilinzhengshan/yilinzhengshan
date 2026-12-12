@@ -82,3 +82,9 @@ section{padding:clamp(70px,11vw,140px) 7%}.head{max-width:760px;margin-bottom:56
 .lbadge img{display:block}
 @media(max-width:860px){.job{grid-template-columns:1fr}}
 .lgp.sm img{max-width:58%;max-height:56px}
+/* Dark mode: slightly darker glass pill for better text contrast */
+:root[data-theme="dark"] .chip {
+  background: rgba(25, 22, 43, 0.82);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}

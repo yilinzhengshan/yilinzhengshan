@@ -6,9 +6,73 @@ const ST={car:'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',bld:'M3 
 const sv=(p,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`,br=(k,c,s=30)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${c}"><path d="${IC[k]}"/></svg>`;
 $$('[data-ic]').forEach(e=>e.innerHTML=sv(ST[e.dataset.ic],e.tagName==='I'?18:20));$$('[data-brand]').forEach(e=>e.innerHTML=br(e.dataset.brand,e.dataset.c||'currentColor',18));$$('[data-img]').forEach(i=>i.src=IMG[i.dataset.img]);
 // languages
-const ES={n_work:'Trabajo',n_exp:'Experiencia',n_edu:'Formación',n_tools:'Herramientas',n_contact:'Contacto',h1:'<span class="w" style="--i:0">Hola,</span> <span class="w" style="--i:1">soy</span> <span class="w grad" style="--i:2">Yilin.</span>',sub:'Trabajo en marketing y comunicación en Madrid. Me gusta convertir información aburrida en publicaciones que da gusto leer.',b_work:'Ver mi trabajo',b_cv:'Descargar CV',chip1:'seguidores en LinkedIn',chip2:'Redes · Contenido · Comunicación',m1:'de crecimiento de seguidores en el LinkedIn corporativo de Sunstar, en 10 meses',m2:'de crecimiento en la cuenta de salud bucodental en el mismo periodo',m3:'idiomas con los que trabajo',w_h:'Mi trabajo',w_p:'Publicaciones y páginas en las que he trabajado en Sunstar. Desliza para verlas.',s1_h:'La historia de Sunstar, diapositiva a diapositiva',s1_p:'Un carrusel de LinkedIn de la serie #SunstarLegacy sobre los años 2000: nueva sede, nuevos mercados y nuevos productos.',s2_h:'Consejos para dentistas, sin complicaciones',s2_p:'Un carrusel de GUM con consejos prácticos para hablar con los padres sobre la salud bucodental de sus hijos.',s3_h:'Estudios en pocas diapositivas',s3_p:'Dos publicaciones que hacen que los estudios se lean rápido: una sobre higiene bucal y diabetes, otra sobre sonreír y ser feliz. Toca la pila para cambiar.',tip:'Toca para cambiar',lp_h:'Landing pages',lp_open:'Abrir página',e_h:'Experiencia',e_p:'Lo que he hecho hasta ahora.',j1_t:'Especialista junior en Marketing y Comunicación',j1_w:'Sunstar Group · Barcelona · Sept. 2025 – actualidad',j1_l:'<li>Creo, edito y programo publicaciones para los canales corporativos y de GUM, y gestiono la comunidad con Emplifi</li><li>Preparo informes trimestrales y anuales de redes con recomendaciones</li><li>Actualizo contenidos web según recomendaciones SEO y datos de rendimiento</li><li>Gestiono las comunicaciones internas con SharePoint y Adobe Marketo Engage</li><li>Trabajo con agencias creativas en recursos visuales y organizo los activos de marca en Adobe Experience Manager</li>',j2_t:'Content Marketing Intern',j2_w:'Sunstar Group · Barcelona · Feb. – Sept. 2025',j2_l:'<li>Creé y programé contenidos para varias plataformas</li><li>Trabajé con una agencia creativa en recursos visuales</li><li>Redacté comunicaciones internas y ayudé con notas de prensa</li>',ed_h:'Formación',ed_p:'Empresa en Barcelona, un semestre en Hong Kong y ahora marketing en Madrid.',u1_d:'Máster en Marketing, especialización en Marketing Digital',u1_w:'Sept. 2026 – actualidad · Madrid',u2_d:'Grado en Ciencias Empresariales – Management. Mención de honor en Business Game.',u2_w:'2021 – 2025 · Barcelona',u3_d:'Semestre de intercambio: marketing global, marketing de servicios y comportamiento organizacional',u3_w:'Sept. – dic. 2024 · Hong Kong',v_h:'Voluntariado',v_p:'Un par de cosas que hice fuera del trabajo y los estudios.',v1_n:'TED Conferences · Subtituladora',v1_d:'Traduje y subtitulé vídeos educativos con un equipo de voluntarios de todo el mundo.',v1_w:'2022 – 2023 · Remoto',v2_n:'48H Open House Barcelona · Acceso al evento',v2_d:'Gestioné el acceso y las colas, di información y respondí dudas.',v2_w:'Oct. 2023 · Barcelona',t_h:'Lo que uso',t_p:'Herramientas que uso y lo que hago con ellas. Prueba a pasar el ratón por encima.',c_h:'Hagamos que <span class="grad">pase.</span>',c_p:'Busco unas prácticas o un trabajo a jornada completa en marketing digital, contenido o comunicación. ¡Escríbeme!',foot:'Volver arriba ↑',lt1:'Contenido',lt2:'Agencias',lt3:'Interna',lt4:'Prensa'};
+
+const ES = {
+  n_work: 'Trabajo',
+  n_exp: 'Experiencia',
+  n_edu: 'Formación',
+  n_tools: 'Herramientas',
+  n_contact: 'Contacto',
+  h1: '<span class="w" style="--i:0">Hola,</span> <span class="w" style="--i:1">soy</span> <span class="w grad" style="--i:2">Yilin.</span>',
+  sub: 'Soy profesional de marketing y comunicación, actualmente en Madrid. Tengo experiencia en creación de contenidos, redes sociales y marketing digital, y también estoy abierta a oportunidades en Barcelona.',
+  b_work: 'Ver proyectos',
+  b_cv: 'Descargar CV',
+  chip1: 'seguidores en LinkedIn',
+  chip2: 'Redes sociales · Contenidos · Comunicación',
+  m1: 'de crecimiento de seguidores en el perfil corporativo de Sunstar en LinkedIn en 10 meses',
+  m2: 'de crecimiento en la cuenta de salud bucodental durante el mismo periodo',
+  m3: 'idiomas: español · catalán · inglés · chino',
+  w_h: 'Mi trabajo',
+  w_p: 'Una selección de publicaciones y páginas web en las que he trabajado en Sunstar',
+  s1_h: 'La historia de Sunstar en los años 2000',
+  s1_p: 'Un carrusel para LinkedIn de la serie #SunstarLegacy sobre los años 2000',
+  s2_h: 'Salud bucodental',
+  s2_p: 'Un carrusel de GUM® dirigido a profesionales de la odontología, con consejos para hablar con las familias sobre la salud bucodental de sus hijos',
+  s3_h: 'Investigación y salud bucodental',
+  s3_p: 'Dos publicaciones basadas en estudios: una sobre la relación entre la salud bucodental y la diabetes, y otra sobre la sonrisa y la felicidad',
+  tip: 'Toca para ver la siguiente',
+  lp_h: 'Páginas web',
+  lp_p: 'Algunas de las páginas web en las que he trabajado',
+  lp_open: 'Ver página',
+  e_h: 'Experiencia profesional',
+  e_p: 'Mi trayectoria en marketing y comunicación',
+  j1_t: 'Junior Marketing & Communications Specialist',
+  j1_w: 'Sunstar Group · Barcelona · Sept. 2025 – Jul. 2026',
+  j1_l: '<li>Redacté, edité y programé publicaciones para los canales corporativos de Sunstar y GUM, y gestioné la comunidad a través de Emplifi</li><li>Elaboré informes trimestrales y anuales sobre el rendimiento en redes sociales, con recomendaciones</li><li>Actualicé los contenidos de la web siguiendo recomendaciones SEO y datos de rendimiento</li><li>Gestioné la comunicación interna a través de SharePoint y Adobe Marketo Engage</li><li>Colaboré con agencias creativas en la creación de materiales visuales y organicé los recursos de marca en Adobe Experience Manager</li>',
+  j2_t: 'Content Marketing Intern',
+  j2_w: 'Sunstar Group · Barcelona · Feb. – Sept. 2025',
+  j2_l: '<li>Creé y programé contenidos para distintas plataformas</li><li>Colaboré con una agencia creativa en la creación de materiales visuales</li><li>Redacté comunicaciones internas y colaboré en la preparación de notas de prensa</li>',  ed_h: 'Formación académica',
+  ed_p: 'Formación en empresa y marketing, con experiencia académica internacional',
+  u1_d: '<strong>Máster en Marketing</strong>. Especialidad en Marketing Digital',
+  u1_w: 'Sept. 2026 – Actualidad · Madrid',
+  u2_d: '<strong>Grado en Ciencias Empresariales – Management</strong>. Mención de honor en Business Game.',
+  u2_w: '2021 – 2025 · Barcelona',
+  u3_d: 'Semestre de intercambio en Administración y Dirección de Empresas',
+  u3_w: 'Sept. – Dic. 2024 · Hong Kong',
+  v_h: 'Voluntariado',
+  v_p: 'Otras experiencias en las que he participado fuera del ámbito académico y profesional',
+  v1_n: 'TED Conferences · Subtitulación y traducción',
+  v1_d: 'Traduje y subtitulé charlas TED como parte de un equipo internacional de voluntarios, contribuyendo a que llegaran a más personas',
+  v1_w: '2022 – 2023 · A distancia',
+  v2_n: '48H Open House Barcelona · Voluntariado',
+  v2_d: 'Colaboré en la atención a los visitantes, organizando las colas, facilitando información y resolviendo dudas durante el evento',
+  v2_w: 'Oct. 2023 · Barcelona',
+  t_h: 'Herramientas y competencias',
+  t_p: 'Herramientas que utilizo habitualmente y áreas en las que tengo experiencia',
+  c_h: '¡Encantada de <span class="grad">conectar!</span>',
+  c_p: 'Busco unas prácticas o un trabajo a jornada completa en marketing o comunicación. ¡Escríbeme!',
+  foot: 'Volver arriba ↑',
+  lt1: 'Contenidos',
+  lt2: 'Agencias',
+  lt3: 'Comunicación interna',
+  lt4: 'Prensa'
+};
 $$('[data-t]').forEach(e=>e.dataset.en=e.innerHTML);
-const TAGS={1:[['car','Carousel','Carrusel'],['li','LinkedIn','LinkedIn'],['bld','Corporate','Corporativo']],2:[['heart','Health content','Contenido de salud'],['car','Carousel','Carrusel'],['users','For dentists','Para dentistas']],3:[['flask','Research','Estudios'],['smile','Smile science','Ciencia de la sonrisa'],['book','Storytelling','Storytelling']]};
+const TAGS={
+  1:[['car','Carousel','Carrusel'],['li','LinkedIn','LinkedIn'],['bld','Corporate','Corporativo']],
+  2:[['heart','Health content','Contenido de salud'],['car','Carousel','Carrusel'],['users','For dentists','Para dentistas']],
+  3:[['flask','Research','Estudios'],['smile','Smile science','Contenido basado en estudios'],['book','Storytelling','Storytelling']]
+};
 const T=[['b','sp','#0078D4',20,60,['SharePoint','SharePoint']],['b','adobe','#FA0F00',30,18,['Marketo','Marketo']],['b','adobe','#FA0F00',42,68,['AEM','AEM']],['b','cc','#DA1F26',50,12,['Creative Cloud','Creative Cloud']],['b','office','#D83B01',62,56,['Office','Office']],['b','goog','#4285F4',72,14,['Workspace','Workspace']],['i','images/logos/emplifi-mark.png','',6,14,['Emplifi','Emplifi']],['s','pen','#d7c8ff',84,50,['Content','Contenido']],['s','phone','#bfe0ff',92,14,['Social','Redes']],['s','chart','#ffe7bd',9,76,['Reports','Informes']],['s','search','#c9eeea',32,82,['SEO','SEO']],['s','msg','#ffcfe0',70,80,['Internal comms','Com. interna']],['s','users','#d7c8ff',90,78,['Agencies','Agencias']]];
 const kit=$('#kit');T.forEach(([k,v,c,x,y],i)=>{const d=document.createElement('div');d.className='tile'+(k==='s'?'':' br');d.style.cssText=`--c:${k==='s'?c:'#fff'};--d:${-i*.7}s;left:calc(${x}% - 46px);top:calc(${y}% - 46px)`;d.innerHTML=`<b>${k==='b'?br(v,c,32):k==='i'?`<img src="${v}" alt="" width="40" height="40">`:sv(ST[v],30)}</b><em></em>`;kit.append(d)});
 const LG=[['ES','Spanish','Español','Native','Nativo'],['CA','Catalan','Catalán','Native','Nativo'],['EN','English','Inglés','Bilingual','Bilingüe'],['中文','Chinese','Chino','Conversational','Conversacional']];
